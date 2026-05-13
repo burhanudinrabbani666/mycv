@@ -1,5 +1,4 @@
 import { CanActivate, ExecutionContext } from '@nestjs/common';
-import { Session } from 'express-session';
 import { RequestWithSession } from 'src/types/session';
 
 export class AuthGuard implements CanActivate {
