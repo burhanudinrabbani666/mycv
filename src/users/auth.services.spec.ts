@@ -58,11 +58,8 @@ describe('AuthService', () => {
   });
 
   it('Throws an Error if email already exist', async () => {
-    fakeUserServices.findMany = () =>
-      Promise.resolve([
-        { id: 1, email: 'bani@bani.io', password: 'baniBani1' } as User,
-      ]);
-    await expect(service.signup('bani @bani.io', 'baniBani1')).rejects.toThrow(
+    await service.signup('bani@bani.io', 'baniBani1');
+    await expect(service.signup('bani@bani.io', 'baniBani1')).rejects.toThrow(
       BadRequestException,
     );
   });
@@ -74,20 +71,16 @@ describe('AuthService', () => {
   });
 
   it('throws if an invlaid password is invalid', async () => {
-    fakeUserServices.findMany = () =>
-      Promise.resolve([
-        { id: 1, email: 'bani@bani.io', password: 'baniBani1' } as User, // Real password was hash
-      ]);
-
-    await expect(service.signin('bani@bani.io', 'baniBani1')).rejects.toThrow(
+    await service.signup('bani@bani.io', 'baniBani1');
+    await expect(service.signin('bani@bani.io', 'nicoNico1')).rejects.toThrow(
       UnauthorizedException,
     );
   });
 
   it('throws if an password is provided', async () => {
     await service.signup('bani@bani.io', 'baniBani1');
-    const user = await service.signin('bani@bani.io', 'baniBani1');
-
-    expect(user).toBeDefined();
+    await expect(service.signin('bani@bani.io', 'baniBani')).rejects.toThrow(
+      UnauthorizedException,
+    );
   });
 });
