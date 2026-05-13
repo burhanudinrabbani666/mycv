@@ -25,11 +25,11 @@ export class User {
 
   @AfterUpdate()
   public logUpdate() {
-    console.log('Inserted User with Id:', this.id);
+    console.log('Updated User with Id:', this.id);
   }
 
   @AfterRemove()
   public logRemove() {
-    console.log('Delete User with Id:', this.id);
+    console.log('Remove User with Id:', this.id);
   }
 }
