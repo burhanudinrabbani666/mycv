@@ -13,11 +13,22 @@ describe('AuthService', () => {
   let fakeUserServices: Partial<UsersService>;
 
   beforeEach(async () => {
+    const users: User[] = [];
     // create a fake copy of the userService
     fakeUserServices = {
-      findMany: () => Promise.resolve([]),
-      signup: (email: string, password: string) =>
-        Promise.resolve({ id: 1, email, password } as User),
+      findMany: (email: string) => {
+        const filteredUsers = users.filter((user) => user.email === email);
+        return Promise.resolve(filteredUsers);
+      },
+      signup: (email: string, password: string) => {
+        const user = {
+          id: Math.floor(Math.random() * 9999),
+          email,
+          password,
+        } as User;
+        users.push(user);
+        return Promise.resolve(user);
+      },
     };
 
     const module = await Test.createTestingModule({
@@ -73,16 +84,10 @@ describe('AuthService', () => {
     );
   });
 
-  it('throws if an password is provided', () => {
-    fakeUserServices.findMany = () =>
-      Promise.resolve([
-        {
-          id: 1,
-          email: 'bani@bani.io',
-          password:
-            '5efe281414d3a39c.6e583bd1b61c6f6bda3f1e039c937d63a8686d43732c5ebb6f6c225124627062',
-        } as User, // Real password was hash
-      ]);
-    expect(service.signin('bani@bani.io', 'baniBani1')).toBeDefined();
+  it('throws if an password is provided', async () => {
+    await service.signup('bani@bani.io', 'baniBani1');
+    const user = await service.signin('bani@bani.io', 'baniBani1');
+
+    expect(user).toBeDefined();
   });
 });
