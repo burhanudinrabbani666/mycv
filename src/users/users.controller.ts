@@ -1,6 +1,5 @@
 import {
   Body,
-  // ClassSerializerInterceptor,
   Controller,
   Delete,
   Get,
@@ -10,6 +9,7 @@ import {
   Post,
   Query,
   Session,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './users.entity';
@@ -19,52 +19,46 @@ import { UserDto } from './dto/user.dto';
 import { UseSerialize } from 'src/interception/serialize.interceptor';
 import { AuthService } from './auth.service';
 import { CurrentUser } from './decorators/current-user.decorator';
+import { type AppSession } from 'src/types/session';
+import { AuthGuard } from 'src/guard/auth.guard';
 
 /**
  * UseSerialize is for removing password when send to client.
  * Client only get id and email.
  */
-@UseSerialize(UserDto)
 @Controller('auth')
+@UseSerialize(UserDto)
 export class UsersController {
   constructor(
     private usersServices: UsersService,
     private authServices: AuthService,
   ) {}
 
-  // @Get('/whoami')
-  // whoami(@Session() session: { userId: string }) {
-  //   return this.usersServices.findOneById(Number(session.userId));
-  // }
-
   @Get('/whoami')
-  whoami(@CurrentUser() user: string) {
+  @UseGuards(AuthGuard)
+  whoami(@CurrentUser() user: User) {
     return user;
   }
 
   @Post('/signup')
   async signup(
     @Body() createUserDto: CreateUserDto,
-    @Session() session: { userId?: number },
+    @Session() session: AppSession,
   ) {
     const { email, password } = createUserDto;
     const user = await this.authServices.signup(email, password);
     session.userId = user.id;
-
     return user;
   }
 
   @Post('/signout')
-  signout(@Session() session: { userId?: number }) {
+  signout(@Session() session: AppSession) {
     session.userId = undefined;
     return;
   }
 
   @Post('/signin')
-  async signin(
-    @Body() body: CreateUserDto,
-    @Session() session: { userId?: number },
-  ) {
+  async signin(@Body() body: CreateUserDto, @Session() session: AppSession) {
     const { email, password } = body;
     const user = await this.authServices.signin(email, password);
     session.userId = user.id;
@@ -97,7 +91,6 @@ export class UsersController {
 
   @Delete('/:id')
   removeUser(@Param('id') id: string): Promise<void> {
-    console.log(id);
     return this.usersServices.removeUserById(Number(id));
   }
 }

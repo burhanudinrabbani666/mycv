@@ -7,7 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 export class UsersService {
   constructor(@InjectRepository(User) private repository: Repository<User>) {}
 
-  public signup(email: string, password: string) {
+  public signup(email: string, password: string): Promise<User> {
     const user = this.repository.create({ email, password });
     return this.repository.save(user);
   }

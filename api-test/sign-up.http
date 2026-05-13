@@ -3,8 +3,8 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "messi@messi.io",
-  "password": "MessiMessi1"
+  "email": "herman@herman.io",
+  "password": "hermanHerman1"
 }
 
 ###
@@ -25,8 +25,8 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "messi@messi.io",
-  "password": "MessiMessi1"
+  "email": "herman@herman.io",
+  "password": "hermanHerman1"
 }
 
 
