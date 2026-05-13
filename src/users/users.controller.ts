@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Session,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './users.entity';
@@ -17,6 +18,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { UserDto } from './dto/user.dto';
 import { UseSerialize } from 'src/interception/serialize.interceptor';
 import { AuthService } from './auth.service';
+import { CurrentUser } from './decorators/current-user.decorator';
 
 /**
  * UseSerialize is for removing password when send to client.
@@ -30,22 +32,52 @@ export class UsersController {
     private authServices: AuthService,
   ) {}
 
+  // @Get('/whoami')
+  // whoami(@Session() session: { userId: string }) {
+  //   return this.usersServices.findOneById(Number(session.userId));
+  // }
+
+  @Get('/whoami')
+  whoami(@CurrentUser() user: string) {
+    return user;
+  }
+
   @Post('/signup')
-  signup(@Body() createUserDto: CreateUserDto) {
+  async signup(
+    @Body() createUserDto: CreateUserDto,
+    @Session() session: { userId?: number },
+  ) {
     const { email, password } = createUserDto;
-    return this.authServices.signup(email, password);
+    const user = await this.authServices.signup(email, password);
+    session.userId = user.id;
+
+    return user;
+  }
+
+  @Post('/signout')
+  signout(@Session() session: { userId?: number }) {
+    session.userId = undefined;
+    return;
   }
 
   @Post('/signin')
-  signin(@Body() body: CreateUserDto) {
+  async signin(
+    @Body() body: CreateUserDto,
+    @Session() session: { userId?: number },
+  ) {
     const { email, password } = body;
-    return this.authServices.signin(email, password);
+    const user = await this.authServices.signin(email, password);
+    session.userId = user.id;
+    return user;
   }
 
   @Get('/:id')
-  findOnebyId(@Param('id') id: string): Promise<User> {
-    console.log('handle is running');
-    return this.usersServices.findOneById(Number(id));
+  async findOnebyId(@Param('id') id: string): Promise<User> {
+    const user = await this.usersServices.findOneById(Number(id));
+    if (!user) {
+      throw new NotFoundException();
+    }
+    return user;
   }
 
   @Get()

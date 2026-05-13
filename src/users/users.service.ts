@@ -12,7 +12,11 @@ export class UsersService {
     return this.repository.save(user);
   }
 
-  public async findOneById(id: number): Promise<User> {
+  public async findOneById(id: number): Promise<User | null> {
+    if (!id) {
+      return null;
+    }
+
     const result = await this.repository.findOne({ where: { id } });
     if (!result) throw new NotFoundException();
     return result;

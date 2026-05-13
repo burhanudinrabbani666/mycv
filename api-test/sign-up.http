@@ -3,9 +3,20 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "dodo@dodo.io",
-  "password": "DodoDodo1"
+  "email": "messi@messi.io",
+  "password": "MessiMessi1"
 }
+
+###
+POST  /auth/signout
+Host: localhost:3000
+
+
+
+###
+GET /auth/whoami
+Host: localhost:3000
+
 
 
 ###
@@ -14,8 +25,8 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "dodo@dodo.io",
-  "password": "DodoDodo1"
+  "email": "messi@messi.io",
+  "password": "MessiMessi1"
 }
 
 
