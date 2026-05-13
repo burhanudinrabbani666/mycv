@@ -30,4 +30,13 @@ describe('AuthService', () => {
   it('can create an instance of auth service', () => {
     expect(service).toBeDefined();
   });
+
+  it('Create New user  with a salted and hash Password', async () => {
+    const user = await service.signup('bani@bani.io', 'baniBani1');
+
+    expect(user.password).not.toEqual('asasasdb');
+    const [salt, hash] = user.password.split('.'); // anwdih3b239b.1974hhn34n2o813b8173b1knjnb912en12t
+    expect(salt).toBeDefined();
+    expect(hash).toBeDefined();
+  });
 });
