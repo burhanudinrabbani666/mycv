@@ -31,9 +31,15 @@ export class UsersController {
   ) {}
 
   @Post('/signup')
-  Signup(@Body() createUserDto: CreateUserDto) {
+  signup(@Body() createUserDto: CreateUserDto) {
     const { email, password } = createUserDto;
     return this.authServices.signup(email, password);
+  }
+
+  @Post('/signin')
+  signin(@Body() body: CreateUserDto) {
+    const { email, password } = body;
+    return this.authServices.signin(email, password);
   }
 
   @Get('/:id')

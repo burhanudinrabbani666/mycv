@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { User } from './users.entity';
 import { randomBytes, scrypt as _srcypt } from 'crypto';
@@ -23,5 +28,17 @@ export class AuthService {
     return user;
   }
 
-  public signin() {}
+  public async signin(email: string, password: string): Promise<User> {
+    const [user] = await this.usersService.findMany(email);
+    if (!user) throw new NotFoundException();
+
+    const [salt, storedHash] = user.password.split('.');
+    const hash = (await scrypt(password, salt, 32)) as Buffer;
+
+    if (storedHash !== hash.toString('hex')) {
+      throw new UnauthorizedException();
+    }
+
+    return user;
+  }
 }

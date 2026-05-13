@@ -3,8 +3,19 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "aldi@aldi.io",
-  "password": "Banibani1"
+  "email": "dodo@dodo.io",
+  "password": "DodoDodo1"
+}
+
+
+###
+POST  /auth/signin
+Host: localhost:3000
+Content-Type: application/json
+
+{
+  "email": "dodo@dodo.io",
+  "password": "DodoDodo1"
 }
 
 
