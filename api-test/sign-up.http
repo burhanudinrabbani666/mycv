@@ -12,6 +12,10 @@ Content-Type: application/json
 GET /auth?email=aldi@aldi.io
 Host: localhost:3000
 
+{
+  "email": "aldi"
+}
+
 
 ### Find One User
 GET /auth/2

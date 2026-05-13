@@ -8,15 +8,19 @@ import {
   Patch,
   Post,
   Query,
-  UseInterceptors,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './users.entity';
 import { UsersService } from 'src/users/users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { SerializeInterceptor } from '../interception/serialize.interceptor';
 import { UserDto } from './dto/user.dto';
+import { UseSerialize } from 'src/interception/serialize.interceptor';
 
+/**
+ * UseSerialize is for removing password when send to client.
+ * Client only get id and email.
+ */
+@UseSerialize(UserDto)
 @Controller('auth')
 export class UsersController {
   constructor(private usersServices: UsersService) {}
@@ -27,7 +31,6 @@ export class UsersController {
     return this.usersServices.signup(email, password);
   }
 
-  @UseInterceptors(new SerializeInterceptor(UserDto))
   @Get('/:id')
   findOnebyId(@Param('id') id: string): Promise<User> {
     console.log('handle is running');
