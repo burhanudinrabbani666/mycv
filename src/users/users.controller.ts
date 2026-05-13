@@ -4,6 +4,7 @@ import {
   Controller,
   Delete,
   Get,
+  NotFoundException,
   Param,
   Patch,
   Post,
@@ -15,6 +16,7 @@ import { UsersService } from 'src/users/users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserDto } from './dto/user.dto';
 import { UseSerialize } from 'src/interception/serialize.interceptor';
+import { AuthService } from './auth.service';
 
 /**
  * UseSerialize is for removing password when send to client.
@@ -23,12 +25,15 @@ import { UseSerialize } from 'src/interception/serialize.interceptor';
 @UseSerialize(UserDto)
 @Controller('auth')
 export class UsersController {
-  constructor(private usersServices: UsersService) {}
+  constructor(
+    private usersServices: UsersService,
+    private authServices: AuthService,
+  ) {}
 
   @Post('/signup')
   Signup(@Body() createUserDto: CreateUserDto) {
     const { email, password } = createUserDto;
-    return this.usersServices.signup(email, password);
+    return this.authServices.signup(email, password);
   }
 
   @Get('/:id')
@@ -38,8 +43,10 @@ export class UsersController {
   }
 
   @Get()
-  find(@Query('email') email: string): Promise<User[]> {
-    return this.usersServices.findMany(email);
+  async find(@Query('email') email: string): Promise<User[]> {
+    const users = await this.usersServices.findMany(email);
+    if (!users.length) throw new NotFoundException();
+    return users;
   }
 
   @Patch('/:id')

@@ -19,9 +19,7 @@ export class UsersService {
   }
 
   public async findMany(email: string): Promise<User[]> {
-    const result = await this.repository.find({ where: { email } });
-    if (!result.length) throw new NotFoundException();
-    return result;
+    return this.repository.find({ where: { email } });
   }
 
   public async updateUserById(id: number, user: Partial<User>): Promise<void> {

@@ -15,19 +15,12 @@ export class AuthService {
     const users = await this.usersService.findMany(email);
     if (users.length) throw new BadRequestException(`Email already exist`);
 
-    // Hash User password
-    // Generating salt
     const salt = randomBytes(8).toString('hex');
-
-    // Hash the salt and the password together
     const hash = (await scrypt(password, salt, 32)) as Buffer;
-
-    // Join the hash pass and hash salt
     const result = salt + '.' + hash.toString('hex');
 
-    // Create new User
-
-    // Return the user
+    const user = await this.usersService.signup(email, result);
+    return user;
   }
 
   public signin() {}
