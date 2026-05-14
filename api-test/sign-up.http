@@ -3,8 +3,8 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "email": "herman@herman.io",
-  "password": "hermanHerman1"
+  "email": "test4@test4.io",
+  "password": "testTest4"
 }
 
 ###
