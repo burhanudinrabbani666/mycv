@@ -24,5 +24,5 @@ export class Report {
   lat?: number;
 
   @Column()
-  miles?: number;
+  milage?: number;
 }
