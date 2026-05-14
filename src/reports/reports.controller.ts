@@ -1,9 +1,11 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { CreateReportDto } from './dto/create-report.dto';
@@ -16,10 +18,16 @@ import { ReportDto } from './dto/report.dto';
 import { Report } from './reports.entity';
 import { ApproveReportDto } from './dto/approved-report';
 import { AdminGuard } from 'src/guard/admin.guard';
+import { GetEstimateDto } from 'src/users/dto/get-estimate.dto';
 
 @Controller('reports')
 export class ReportsController {
   constructor(private reportsService: ReportsService) {}
+
+  @Get()
+  public getEstimate(@Query() getEstimateDto: GetEstimateDto) {
+    return this.reportsService.createEstimate(getEstimateDto);
+  }
 
   @Post()
   @UseGuards(AuthGuard)

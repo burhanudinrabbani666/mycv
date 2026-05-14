@@ -1,19 +1,20 @@
+### Create Report
 POST /reports
 Host: localhost:3000
 Content-Type: application/json
 
 {
-  "make" : "Hello",
-  "model": "X-1234-Lore",
-  "year": 1990,
-  "milage": 100000,
-  "lng": 0,
-  "lat": 0,
-  "price": 50000
+  "make" : "ford",
+  "model": "mustang",
+  "year": 1982,
+  "milage": 5000,
+  "lng": 45,
+  "lat": 45,
+  "price": 20000
 }
 
 
-###
+### Approve an existing report
 PATCH /reports/2
 Host: localhost:3000
 Content-Type: application/json 
@@ -21,3 +22,8 @@ Content-Type: application/json
 {
   "approved": false
 }
+
+
+### Get an estimate for an Existing vehicle
+GET /reports?make=honda&model=X-1234-Lore&lng=0&lat=0&milage=100000&year=1990
+Host: localhost:3000

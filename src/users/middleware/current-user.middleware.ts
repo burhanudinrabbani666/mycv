@@ -1,7 +1,7 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { Response, NextFunction } from 'express';
 import { UsersService } from '../users.service';
-import { RequestWithSession } from 'src/types/session';
+import { RequestWithSession } from '../../types/session';
 
 @Injectable()
 export class CurrentUserMiddleware implements NestMiddleware {
@@ -15,6 +15,6 @@ export class CurrentUserMiddleware implements NestMiddleware {
       req.currentUser = user ?? undefined;
     }
 
-    next();
+    next(); // <---- Error disini
   }
 }
