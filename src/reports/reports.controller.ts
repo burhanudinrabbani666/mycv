@@ -3,6 +3,8 @@ import { CreateReportDto } from './dto/create-report.dto';
 import { ReportsService } from './reports.service';
 import { AuthGuard } from 'src/guard/auth.guard';
 import { Report } from './reports.entity';
+import { CurrentUser } from 'src/users/decorators/current-user.decorator';
+import { User } from 'src/users/users.entity';
 
 @Controller('reports')
 export class ReportsController {
@@ -12,7 +14,8 @@ export class ReportsController {
   @UseGuards(AuthGuard)
   public async createReport(
     @Body() createReportDto: CreateReportDto,
+    @CurrentUser() user: User,
   ): Promise<Report> {
-    return this.reportsService.create(createReportDto);
+    return this.reportsService.create(createReportDto, user);
   }
 }
