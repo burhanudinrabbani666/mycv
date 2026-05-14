@@ -3,11 +3,21 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
-  "make" : "Tesla",
+  "make" : "Hello",
   "model": "X-1234-Lore",
   "year": 1990,
   "milage": 100000,
   "lng": 0,
   "lat": 0,
   "price": 50000
+}
+
+
+###
+PATCH /reports/2
+Host: localhost:3000
+Content-Type: application/json 
+
+{
+  "approved": false
 }

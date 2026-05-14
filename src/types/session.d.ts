@@ -6,6 +6,6 @@ export interface AppSession extends Session {
 }
 
 export interface RequestWithSession extends Request {
-  session: AppSession;
+  session?: AppSession;
   currentUser?: User;
 }
